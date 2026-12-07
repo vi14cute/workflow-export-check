@@ -24,6 +24,20 @@ On macOS or Linux, replace `py -3` with `python3`. Next, export a **single** wor
 | 1 | Structural errors, or warnings in strict mode. |
 | 2 | Could not read or decode an input file, or the command-line arguments were invalid. |
 
+## Real-workflow pilot
+
+The checker ran locally on a self-hosted n8n workflow export: **22 nodes, 20 connections, 0 errors, 0 warnings**. This was a single-export wiring check. The workflow was not run, and the export is not included. The synthetic `edited.json` and `broken.json` examples demonstrate the warnings and errors the pilot did not encounter.
+
+## Try it on your own workflow
+
+Export two versions of the same workflow and run:
+
+```powershell
+py -3 workflow_check.py current.json --baseline previous.json
+```
+
+If you try it, [share your feedback in GitHub Issues](https://github.com/vi14cute/workflow-export-check/issues). Tell us what changed, what the checker flagged or missed, and whether you'd use it in your review process. Please don't attach private workflow exports, credentials, or unredacted reports. A small synthetic example is enough to report a bug.
+
 ## Scope and privacy
 
 - Compares nodes by name. A rename may show as a removed node and removed connections; warnings call for review, not automatic rollback.
