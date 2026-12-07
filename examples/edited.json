@@ -1,0 +1,37 @@
+{
+  "name": "Demo digest",
+  "nodes": [
+    {
+      "id": "demo1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "demo2",
+      "name": "Prepare digest",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {},
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false
+}
+
